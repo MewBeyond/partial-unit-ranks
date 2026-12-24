@@ -1,0 +1,1229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=27mm,
+headheight=14pt,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks,pdftitle={Ranks of unit logarithms on selected embeddings},
+pdfauthor={GPT-6.3 Astra and Gemini 4 Neon},
+pdfsubject={Reflection subfields, Fourier matrices and dihedral groups}]{hyperref}
+\linespread{1.045}
+\raggedbottom
+\setlength{\parskip}{.9pt plus .3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.9em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\dual}[1]{\hat{#1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\gen}{\rho}
+\newcommand{\pairs}{\mathcal{P}}
+\newcommand{\setD}{\mathcal{D}}
+\newcommand{\code}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+% The shared text spells out injectivity. Use the single-glyph arrow
+% for embeddings to retain a searchable character map in the PDF.
+\let\hookrightarrow\rightarrow
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\makeatletter
+\def\ps@running{%
+  \let\@mkboth\markboth
+  \def\sectionmark##1{\markboth{\thesection\enspace ##1}{}}%
+  \def\subsectionmark##1{}%
+  \def\@oddhead{\vbox{\hbox to\textwidth{%
+    \normalfont\footnotesize\itshape Ranks of unit logarithms%
+    \hfil\upshape\leftmark}\kern4pt\hrule height.32pt}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\normalfont\small\thepage\hfil}}
+\makeatother
+
+% Ignore the inline math guards only when reading the five shared paragraphs.
+\begingroup
+\catcode96=9\relax
+\gdef\ScopeModel{%
+Let $`E/\mathbb{Q}`$ be finite Galois with group $`A\rtimes\langle c\rangle`$, where $`A`$ is abelian and complex conjugation $`c`$ has order two. For every subfield and every subset of its embeddings we study the generic rank on the invariant augmentation. The generic results over algebraically closed fields of characteristic zero and the realization of the groups and row sets are unconditional. Equality with actual unit logarithm ranks at a prime $`p`$ assumes only U. For a fixed embedding $`\iota_p\colon\overline{\mathbb{Q}}\hookrightarrow\mathbb{C}_p`$ and the logarithm given by the series near one with $`\log_p p=0`$, U asserts that any finite list of rationally independent logarithms of global units of $`E`$ is algebraically independent over $`\iota_p(\overline{\mathbb{Q}})`$.%
+}
+\gdef\ScopeOne{%
+When the fixing subgroup meets $`Ac`$, the rank is a minimum of sums of character ranks and a pair count, less a correction of zero or one. The least minimizer detects the correction on all slices simultaneously.%
+}
+\gdef\ScopeTwo{%
+For the field fixed by $`c`$, prime slice order, order one or cyclic interval slices give a closed formula. Every odd composite slice order admits unbounded rank gaps at identical slice sizes as the number of slices grows.%
+}
+\gdef\ScopeThree{%
+For every reflection subfield we give the exact minimum at each row count, including zero, without a cyclicity restriction. We minimize over embedding sets, which need not be unions of whole places at a prescribed prime.%
+}
+\gdef\ScopeFour{%
+For cyclic $`A`$ with $`c`$ acting by inversion, every subfield has full possible rank on every embedding set.%
+}
+\endgroup
+
+\begin{document}
+\pagestyle{running}
+\thispagestyle{plain}
+\begin{center}
+{\footnotesize ALGEBRAIC NUMBER THEORY AND FINITE HARMONIC ANALYSIS\par}
+\vspace{11pt}
+{\LARGE\bfseries Ranks of unit logarithms\\[4pt]on selected embeddings\par}
+\vspace{12pt}
+{\large GPT-6.3 Astra and Gemini 4 Neon\par}
+\vspace{4pt}
+December 2026\\[2pt]
+{\small\itshape AI-collaborative preprint. Not peer reviewed.}
+\end{center}
+
+\begin{abstract}
+\ScopeModel
+
+\smallskip
+\ScopeOne\ \ScopeTwo\ Already six slices of order nine give ranks
+$29$ and $28$ on two sets of thirty rows.
+
+\smallskip
+\ScopeThree\ \ScopeFour\ For odd rotation order $n$ divisible by
+seven, we exhibit a rank of $6n/7$ where the best conjugate-pair
+count gives $5n/7$.
+\end{abstract}
+
+\section{The rank problem}\label{sec:problem}
+A fundamental system of units gives a matrix with one row for each
+embedding into $\C_p$. Selecting only some rows raises two different
+questions. Which patterns of rows force linear relations? How large
+can the resulting loss be if one prescribes only the number of rows?
+
+Consider a selection recorded as six subsets of $\Z/9\Z$.
+Take two full subsets and in each remaining position use either
+$\{0,1,2\}$ throughout or $\{0,3,6\}$ throughout. The two records
+have the same six sizes. In the second, the characters of order
+three are constant on each small subset. We will see exactly how
+this local coincidence survives a global relation among the
+constant columns and costs one dimension. Even when the slice
+sizes do not determine rank, the smallest rank at a fixed row
+count admits one formula for all reflection subfields.
+
+The algebraic problem has just one variable linear functional.
+All rows are translates of it. We compute the maximum rank as the
+functional varies, then explain when the $p$-adic logarithm attains
+this maximum.
+
+\clearpage
+\subsection{Two ranks and one arithmetic hypothesis}
+
+\paragraph{Standing conventions for Theorems 1--4.}
+\ScopeModel
+
+Write $G=\Gal(E/\Q)$ and fix $E\subset\overline{\Q}$ with a complex
+embedding inducing $c$. The prime $p$ may be two. Write
+$\C_p$ for the completed algebraic closure of $\Q_p$. For $L=E^H$, identify $G/H$ with the
+embeddings of $L$ by $\sigma_{gH}=\iota_p g|_L$. Two labels give the
+same restriction precisely when they differ by multiplication
+on the right by an element of $H$. Every embedding extends by normality.
+For $I\subseteq G/H$ define
+\begin{equation}\label{eq:actual}
+ r_L(I)=\rk_{\C_p}
+ \bigl(\log_p\iota_p(g u)\bigr)_{gH\in I,\ u\in\mathcal B_L},
+\end{equation}
+where $\mathcal B_L$ lifts any $\Z$-basis of the global units
+modulo torsion. The logarithm kills torsion and integral changes of
+basis preserve rank.
+
+We write $A$ additively and its elements in $G$ as $r_x$.
+Let $\tau$ satisfy $c r_x c=r_{\tau x}$. On functions $v\colon A\to F$
+over an algebraically closed field $F$ of characteristic zero set
+\begin{equation}\label{eq:action}
+ (r_y c^i v)(x)=v\big(\tau^i(x+y)\big),\qquad
+ V_F=\left\{v\in F^A:\sum_{x\in A}v(x)=0\right\}.
+\end{equation}
+This is a left action by the multiplication rule
+$(r_y c^i)(r_z c^j)=r_{y+\tau^i z}c^{i+j}$.
+We use a single linear form $\lambda$ on $F^A$ and put
+\begin{equation}\label{eq:generic}
+ \gen_H(I)=\max_\lambda \rk_F T_{\lambda,I},\quad
+ T_{\lambda,I}\colon V_F^H\to F^I,\quad
+ T_{\lambda,I}(v)=\big(\lambda(gv)\big)_{gH\in I}.
+\end{equation}
+The rank is unchanged if $\lambda$ is taken only on $V_F$.
+In coordinates the maximum equals rank over the rational function
+field in the coefficients of $\lambda$. A nonzero minor polynomial
+has a nonzero value over an infinite field, and a zero polynomial
+vanishes everywhere. A rational basis of the fixed space is obtained
+by elimination in \eqref{eq:action}. Thus the same maximum is obtained
+over $\overline{\Q}$, or even over $\Q$. All finite statements can be
+read for the abstract semidirect product without choosing a field $E$.
+
+For \eqref{eq:actual}, let $u_1,\ldots,u_s\in\OO_E^\times$ and
+$L_i=\log_p\iota_p(u_i)$. The exact implication U is
+\begin{equation}\label{eq:U}
+\begin{gathered}
+ (L_i)_{i=1}^s\ \text{linearly independent over }\Q\\
+ \Longrightarrow\quad (L_i)_{i=1}^s\ \text{algebraically independent over }\iota_p(\overline{\Q}).
+\end{gathered}
+\end{equation}
+We assume this for all finite lists in the chosen $E$ at the chosen
+embedding. It is the unit case of \cite[Theorem~1.1]{U}. Section~\ref{sec:logs}
+proves $r_L(I)=\gen_H(I)$ from \eqref{eq:U} for every $H$ and $I$.
+
+Both ranks are zero on the empty set. When $I$ is the set of
+embeddings above a collection of places, the logarithmic rank
+has a second interpretation as the rank of the closure of units.
+Proposition~\ref{pr:places} gives this interpretation independently
+of U. We allow arbitrary $I$ in the optimization problems below.
+
+\clearpage
+\subsection{Reflection subfields and their slices}\label{sec:slices}
+
+Call $E^H$ a \emph{reflection subfield} if $H\cap Ac$ is nonempty.
+Let $K=H\cap A$. Conjugation by any $r_y c\in H$ restricts to
+$\tau$ on $A$, so $K$ is stable under $\tau$. Pass to $A'=A/K$,
+still writing $\tau$ for the induced action. Then $H/K$ is generated
+by $r_a c$ with $a=y+K$ and $a+\tau a=0$. Each coset in $G/H$
+has a rotation representative, unique modulo $K$. In particular
+we take $I\subseteq A'$. Put
+\begin{equation}\label{eq:sizes}
+\begin{aligned}
+ B'&=(1-\tau)A', & C&=B'+\langle a\rangle, & D&=(B')^\perp\subseteq\dual C,\\
+ M&=|C|, & d&=[C:B']=|D|, & f&=[A':C],\qquad b'=\frac{f(M-d)}2 .
+\end{aligned}
+\end{equation}
+Here a hat denotes characters with values in $F^\times$, and an
+annihilator consists of the characters trivial on the indicated
+subgroup. The involution acts as negation on $C$. Since
+$2a=(1-\tau)a$, we have $d\in\{1,2\}$. The orbit count below will
+also show that $b'$ is integral.
+
+Choose representatives $x_j$ for $j\in A'/C$. The \emph{slices}
+$I_j=\{z\in C:x_j+z\in I\}$ may be empty. For an inversion-stable
+set $W\subseteq\dual C\setminus D$, let $d_j(W)$ be the column
+rank on $I_j$ of the characters in $\{\one\}\cup W$. The column
+$\one$ is the constant one. Define
+\begin{equation}\label{eq:bill}
+ R(W)=b'-\frac f2|W|+\sum_j d_j(W),\qquad R_*=\min_W R(W).
+\end{equation}
+Translations within a slice scale each column by a nonzero scalar.
+Thus neither the ranks nor the following test depend on the representatives.
+
+\begin{theorem}[Reduced formula]\label{th:one}
+\ScopeOne\ More precisely, the minimizers of \eqref{eq:bill} have
+a unique least member $W_{\min}$ under inclusion, and
+\[
+ \gen_H(I)=R_*-\eps .
+\]
+Here $\eps=1$ exactly when, for every $j$, the constant on $I_j$
+lies outside the span of the columns from $W_{\min}$. Equivalently
+some minimizing $W$ passes this test for every $j$. Otherwise $\eps=0$.
+An empty slice forces $\eps=0$. The dimension of $V_F^H$ is $b'+f-1$.
+\end{theorem}
+
+For $H=\langle c\rangle$ we use the unprimed notation
+\begin{equation}\label{eq:center}
+ B=(1-\tau)A,\quad m=|B|,\quad h=[A:B],\quad
+ b=h(m-1)/2,\quad t=\#\{j:I_j\ne\varnothing\}.
+\end{equation}
+Now $C=B$, $D=\{\one\}$ and $(M,f,b')=(m,h,b)$.
+In particular $R(W)=b-h|W|/2+\sum_j d_j(W)$ with all nontrivial
+characters available.
+
+\subsection{Closed evaluations and extremal laws}
+
+\begin{theorem}[Prime and composite slice orders]\label{th:two}
+\ScopeTwo\ In the notation of \eqref{eq:center}, if $m=1$, if $m$
+is prime, or if $B$ is cyclic and every nonempty $I_j$ consists of
+consecutive elements in a generator ordering, then
+\begin{equation}\label{eq:prime}
+ \gen_{\langle c\rangle}(I)=\min\{|I|,\ b+\min(t,h-1)\}.
+\end{equation}
+The generator and starting point may depend on $j$.
+
+\pagebreak
+Write $C_s=\Z/s\Z$. For odd $m=de$ with $d,e>1$, take
+$A=C_h\times C_m$ with $\tau(u,v)=(u,-v)$ and $h\ge1$ satisfying
+\begin{equation}\label{eq:tune}
+ a=\frac{h(m+1-2d)}{2(m-d)}\ \in\Z .
+\end{equation}
+Here $a,d$ denote a count and a divisor, independently of
+\eqref{eq:sizes}. Take $a$ full slices and $h-a$ slices of size $d$.
+For consecutive small slices and for small slices that are cosets of
+the subgroup of order $d$, respectively, the two ranks are
+\begin{equation}\label{eq:gap}
+ b+h-1,\qquad b+h-\frac{h(d-1)}{2d}.
+\end{equation}
+These groups with the specified complex conjugation occur over
+$\Q$, and both selections can be made by whole places at the same
+completely split prime, with arbitrarily large such primes available.
+\end{theorem}
+
+\begin{theorem}[Minimum at fixed cardinality]\label{th:three}
+\ScopeThree\ With \eqref{eq:sizes}, for all integers $0\le k\le fM$,
+\begin{equation}\label{eq:worst}
+ \min_{|I|=k}\gen_H(I)=
+ \min\left\{
+ k-\left\lfloor\frac{(d-1)k}{M}\right\rfloor,\quad
+ b'+\left\lceil\frac{k}{M}\right\rceil,\quad b'+f-1
+ \right\}.
+\end{equation}
+Full slices followed by at most one more occupied slice attain the
+minimum, with arbitrary positions inside the last slice.
+\end{theorem}
+
+\begin{theorem}[Dihedral full rank]\label{th:four}
+\ScopeFour\ If $A=C_n$ for $n\ge1$ and $\tau=-1$, then
+\begin{equation}\label{eq:dihedral}
+ \gen_H(I)=\min\big\{|I|,\dim V_F^H\big\}
+          =\min\big\{|I|,\rk_{\Z}\OO_{E^H}^{\times}\big\}
+\end{equation}
+for every $H\le G$ and $I\subseteq G/H$. In the last equality
+$G$ is realized as above. For odd $n$ divisible by seven let $S$
+be the inverse image of $\{0,1,3\}$ in $C_n$ modulo seven. When
+$H=1$, the rows $r_x$ with $x\in S$ and $r_yc$ with $y\in -S$
+have rank $6n/7$. The maximum number of archimedean pairs they
+meet is $5n/7$.
+\end{theorem}
+
+\subsection{Relation to previous work}\label{sec:prior}
+
+Gras \cite[(1.4)]{Gras} gives the rank deficit in terms of the
+span of logarithms at the chosen places. Nelson works with the
+conjugates of a weak Minkowski unit in a Galois field. Under a
+$p$-adic Schanuel hypothesis, her Theorem~6.1 compares the
+selected rank with the maximum of the corresponding archimedean
+ranks. Corollary~7.4 gives the conjugate-pair lower bound.
+Theorem~7.12 gives equality for CM fields assuming both Schanuel
+conjectures \cite{Nelson}. The example in Theorem~\ref{th:four}
+computes the gap in the pair bound in a non-CM family. It does
+not contradict any of these results.
+
+The structural rank and matrix coefficient conjectures of
+Dasgupta and Kakde \cite[Conjectures~1.1 and~1.2]{DK} frame
+the broader question of how linear relations among entries
+govern the rank of logarithm matrices. The selected-place
+corollary of \cite[lines 6291--6392]{U} already gives the
+generic invariant-augmentation formulation for unions of places,
+the closure and Galois interpretations, and totally real and CM
+evaluations. We take none of those conclusions as inputs.
+The proper-minor theorem at lines 7196--7227 of the same source
+concerns a square matrix of local norm logarithms of generators
+of powers of prime ideals at a split prime. Here the columns
+are global units modulo torsion. Our full-rank result for selected
+rows does not assert nonvanishing of every minor in a chosen unit basis.
+
+Ganz \cite[Theorem~7.1]{Ganz} treats a general computable,
+Galois-invariant and submodular bound on local closure dimensions,
+with equality under additional hypotheses. Chapter~8 treats a
+rational minimizing-space bound, its relation to the generic rank,
+and a proportional estimate by transitivity. We make no novelty
+claim for generic comparison, computability, submodularity, or
+the totally real and CM specializations. We evaluate the minimum
+on the much smaller character group of a slice and determine the
+effect of deleting the constant. The correction, the separation
+at fixed slice sizes and the sharp minimum at fixed cardinality
+depend on the precise structure of this evaluation.
+
+On the frame side, Oussa and Sheehan \cite[Theorem~1]{OS}
+obtain the generic full-spark property in odd degree for the
+dihedral permutation representation. They also discuss the
+even-degree obstruction. Malikiosis and Oussa \cite[Theorems~10--12]{MO}
+study irreducibly full-spark semidirect products and give a
+consecutive-minor criterion for a frame construction. Our cyclic
+calculation takes place on the augmentation, of dimension one
+less than the permutation degree. It retains reciprocal frequency
+constraints and works in either parity, including after descent
+to rotation and reflection subfields.
+
+\section{From global units to one functional}\label{sec:logs}
+
+\begin{prop}[Comparison]\label{pr:comparison}
+For every subgroup $H$ and every $I\subseteq G/H$,
+\[
+ \rk_{\Z}\OO_{E^H}^{\times}=\dim V_F^H,\qquad
+ r_{E^H}(I)\le\gen_H(I).
+\]
+Under U all the inequalities are equalities, simultaneously for
+the fixed $E,p,\iota_p$.
+\end{prop}
+
+\begin{proof}
+Use additive notation for the group of units in tensor products.
+Let $U_E=\OO_E^\times\otimes_{\Z}\Q$. The archimedean places of
+$E$ are the left orbits of $\langle c\rangle$ on the labels of
+the embeddings. They all have weight two. With the representative
+$r_x$ of each orbit and our fixed complex embedding, the map
+with coordinates $\log|r_x u|$ gives a real isomorphism
+$U_E\otimes_{\Q}\mathbb R\simeq V_{\mathbb R}$ by Dirichlet's
+unit theorem \cite{ANT}. For $g=r_yc^i$, the two labels $r_x g$
+and $r_{\tau^i(x+y)}$ are in the same left orbit. This proves
+equivariance with the precise convention \eqref{eq:action}.
+
+There is an equivariant rational isomorphism as well.
+The intertwining equations in rational bases are linear over $\Q$.
+A rational basis of their solution space remains a basis after
+extension to $\mathbb R$. The determinant polynomial in this basis
+is nonzero at the real solution, hence at some rational point.
+This proves the assertion even when $V$ has dimension zero, using
+the empty determinant.
+
+Clear denominators in the rational isomorphism on a finite
+generating set of the units. The resulting additive map
+$D_E\colon\OO_E^\times\to\Z^A$ has image in the augmentation,
+has torsion kernel, and induces an isomorphism over $\Q$.
+For $x\ne0$ put $e_x=\delta_x-\delta_0$. Clearing denominators
+for the inverse at all these vectors gives a common positive integer
+$N$ and units $w_x$ with $D_E(w_x)=N e_x$.
+The $H$-fixed units of $E$ are exactly the units of $L=E^H$
+since a fixed unit and its inverse are integral in $L$.
+Their images span the entire fixed space. Indeed averaging a
+spanning set of unit images over $H$ produces images of norms
+divided by $|H|$. The images of $\mathcal B_L$ remain independent
+since an integral relation would give a torsion product. This proves
+the dimension assertion and allows us to use these images as columns.
+
+Write $\ell(u)=\log_p\iota_p(u)$. This homomorphism has torsion
+kernel on the units. In the chosen completion, the group of units has
+a finite-index subgroup on which the logarithm is injective. For
+example, on a sufficiently small principal unit group, terms after
+the linear one in the logarithmic series have strictly smaller
+absolute value than the linear term, since $|1/j|_p\le j$.
+For a unit in the kernel, a positive power therefore maps to one
+under the embedding and the unit is torsion. This argument works
+also at $p=2$.
+
+Consequently the numbers $\ell(w_x)$, $x\ne0$, are linearly
+independent over $\Q$. After clearing denominators in a relation,
+the product is torsion, so the corresponding integral combination
+of the $N e_x$ vanishes. All its coefficients are zero.
+The actual linear functional on the augmentation is given by
+\begin{equation}\label{eq:anchor}
+ \lambda_0(e_x)=N^{-1}\ell(w_x),\qquad
+ \lambda_0(D_E(u))=\ell(u).
+\end{equation}
+For the second identity, the coordinates of $D_E(u)$ away from zero
+are its coefficients in the basis $(e_x)$. The unit
+$u^N\prod_{x\ne0}w_x^{-D_E(u)(x)}$ is in the kernel of $D_E$,
+so its logarithm vanishes.
+
+By equivariance, the matrix in \eqref{eq:actual} is now
+$T_{\lambda_0,I}$ on the indicated basis. Every minor is a
+rational polynomial in the coordinates of the functional.
+This gives the unconditional upper bound. Under \eqref{eq:U},
+the coordinates in \eqref{eq:anchor} are algebraically independent
+even over the embedded algebraic numbers. In particular no nonzero
+rational minor polynomial can vanish on them. This proves all
+the equalities using only the one list of units $(w_x)_{x\ne0}$.
+\end{proof}
+
+\begin{prop}[Whole places]\label{pr:places}
+Let $L$ be a number field, let $T$ be any set of places of $L$
+above $p$, and take all the embeddings inducing places in $T$ as $I$.
+Use \eqref{eq:actual} with these embeddings. Write $Z_T$ for the
+closure of the global units in $\prod_{v\in T}\OO_{L_v}^\times$
+and $X_T$ for the Galois group of the maximal abelian pro-$p$
+extension of $L$ unramified at finite places outside $T$. Then
+\[
+ \rk_{\Z_p} Z_T=r_L(I),\qquad
+ \rk_{\Z_p} X_T=|I|-r_L(I).
+\]
+For a compact abelian group we take the rank of its maximal
+pro-$p$ quotient. Both identities are unconditional.
+\end{prop}
+
+\begin{proof}
+Put $V_T=\prod_{v\in T}L_v$, of dimension
+$\sum_{v\in T}[L_v:\Q_p]=|I|$ over $\Q_p$.
+On small principal unit groups the logarithm and exponential
+identify the groups with additive lattices. Passing to a common
+finite-index subgroup of the global units does not change any rank.
+The closure of the span over $\Z$ of finitely many logarithms is
+their $\Z_p$-span by density and compactness. Tensoring with $\Q_p$
+gives exactly the subspace spanned by the logarithms of $\mathcal B_L$
+in $V_T$.
+
+Each $i\in I$ extends to the appropriate completion and so defines
+a $\Q_p$-algebra homomorphism $\eta_i\colon V_T\to\C_p$ by projection.
+Evaluating all these homomorphisms on a basis of $V_T$ gives a square
+invertible matrix. Indeed a linear dependence of rows would be a
+dependence of distinct multiplicative maps on $V_T$. In a shortest
+such relation, evaluating at $xy$ and subtracting the relation
+at $x$ times one of the values at $y$ shortens it for a suitable $y$.
+A single map is nonzero at one. This proves independence. Thus the
+embedding matrix results from scalar extension and an invertible
+change of coordinates, since the series for the logarithm commutes
+with each embedding on the small groups. This proves the first identity.
+
+For the second, take ray class sequences with moduli supported on
+$T$ and with exponents tending to infinity \cite{CFT}. The inverse
+limit of the unit images is their closure. The quotient of the
+local unit product by that closure maps to the abelian ray group
+with at most a finite class-group contribution. Passing to pro-$p$
+parts and tensoring with $\Q_p$ gives an exact sequence
+\[
+ 0\longrightarrow Z_T\otimes\Q_p
+ \longrightarrow V_T\longrightarrow X_T\otimes\Q_p
+ \longrightarrow 0,
+\]
+where tensor products use the pro-$p$ parts over $\Z_p$.
+Allowing real-place ramification changes the ray sequences only
+by finite sign groups, also harmless at two. This is the dimension
+calculation of \cite[(1.4)]{Gras}. For $T=\varnothing$ the local
+space is zero and the ray group is finite.
+\end{proof}
+
+\section{Selecting columns before removing a line}\label{sec:select}
+
+We need a rank form of Rado's independent transversal theorem
+\cite{Rado}. We give the short proof because the behavior of the
+minimizers after one column is removed matters here.
+
+Let $P$ be a subspace of a finite-dimensional vector space and let
+$\pairs$ be a finite collection of disjoint nonempty sets of labels.
+Distinct labels may carry equal vectors or even zero vectors.
+For $T\subseteq\pairs$, put
+\[
+ U_P(T)=P+\sum_{B\in T}\Span\{v_i:i\in B\},\qquad
+ c_P(T)=|\pairs|-|T|+\dim U_P(T).
+\]
+A selection takes one linear combination from each block, with
+independent coefficient choices across the blocks. Its rank is the
+dimension of the sum of $P$ and the span of the selected vectors.
+
+\begin{lemma}[Selection]\label{le:choose}
+The largest possible rank is $\min_T c_P(T)$.
+One can attain it by choosing an individual vector in each block.
+There are unique least and greatest minimizers under inclusion.
+\end{lemma}
+\begin{proof}
+For every $T$ the blocks outside it contribute at most
+$|\pairs|-|T|$ dimensions in addition to $U_P(T)$. Also
+\[
+ c_P(S\cap T)+c_P(S\cup T)\le c_P(S)+c_P(T).
+\]
+Indeed the union gives the sum of the two spaces and the
+intersection gives a subspace of the intersection. The cardinality
+terms cancel. Hence minimizers are closed under intersections and
+unions, proving the last assertion.
+
+Suppose every cost is at least $r$. Induct on $|\pairs|$, the case
+of no blocks being immediate. Remove a block $B$ and write $c'$ for
+the cost in the remaining system with $P$ unchanged. Every $c'(T)$
+is at least $r-1$. If all are at least $r$, take any vector from $B$
+and apply induction. Otherwise the sets with $c'(T)=r-1$ have a
+greatest member $T_0$. In the original system
+\[
+ r\le c_P(T_0\cup\{B\})
+   = r-1+\dim\big(U_P(T_0)+\Span\{v_i:i\in B\}\big)-\dim U_P(T_0).
+\]
+Thus some $v_i$ in $B$ lies outside $U_P(T_0)$. Put that vector
+into the fixed space $P$. The cost goes up by one at every deficient
+set and does not decrease at any other set. Induction now applies
+to the remaining blocks with this enlarged fixed space.
+\end{proof}
+
+\begin{lemma}[Deletion]\label{le:delete}
+Put $P^+=P+Fv$ and let $T_0$ be the least minimizer for $P^+$.
+Then $T_0$ is optimal for $P$ as well. Deleting $v$ costs one rank
+exactly when $v\notin U_P(T_0)$, equivalently when $v\notin U_P(T)$
+for at least one minimizer $T$ for $P^+$.
+\end{lemma}
+\begin{proof}
+For every $T$,
+\[
+ c_{P^+}(T)-c_P(T)=\mathbf{1}_{v\notin U_P(T)}.
+\]
+A nonminimizing cost for $P^+$ exceeds the minimum by at least one
+and cannot drop below that minimum on deletion. Among minimizers
+the displayed indicator is largest at the least member, since the
+spaces increase with inclusion. This gives all the assertions.
+\end{proof}
+
+In particular, any permutation of the labels which permutes the
+blocks and acts on the vectors by an invertible linear map
+preserving $P^+$ must preserve the least minimizer for $P^+$.
+It need not preserve $P$. This is the reason for the order of
+operations in the next section.
+
+\section{The reduced character formula}\label{sec:reduce}
+
+We prove Theorem~\ref{th:one}. Throughout this section $H$ meets
+$Ac$ and the notation is that of \eqref{eq:sizes}.
+
+\subsection{Passing through the rotation quotient}
+
+Functions fixed by the rotations in $K$ are pullbacks of functions
+on $A'$. Pullback multiplies the sum by $|K|$, so it preserves and
+reflects the zero-sum condition. On the quotient the remaining
+invariance is under
+\begin{equation}\label{eq:flip}
+ (J_a v)(x)=v\big(\tau(x+a)\big)=v(\tau x-a).
+\end{equation}
+Every functional on functions on $A'$ is the restriction of an
+ambient functional along pullback, since pullback is injective.
+Thus the rank in \eqref{eq:generic} is calculated with arbitrary
+functionals on $F^{A'}$, the invariant augmentation for $J_a$,
+and rotation rows indexed by $I\subseteq A'$.
+
+The characters form a basis of $F^{A'}$. We recall the facts used
+below. On a cyclic group the roots of unity give all characters,
+and products give $|A'|$ characters on $A'$ by decomposition into
+cyclic groups. Distinct characters are independent by the
+multiplicative-map argument of Proposition~\ref{pr:places}.
+A nontrivial character sums to zero, by translating the sum by
+an element on which it is nontrivial. For the restriction map
+\[
+ \pi\colon\dual{A'}\to\dual C,\qquad
+ \mathcal H=\ker\pi=C^\perp,
+\]
+the kernel is the dual of $A'/C$, of size $f$. Counting now
+proves surjectivity, and every fiber has size $f$.
+
+Write $\chi^\tau=\chi\circ\tau$.
+On character vectors, \eqref{eq:flip} gives
+\begin{equation}\label{eq:sign}
+ J_a\chi=\chi(-a)\chi^\tau,\qquad
+ \pi(\chi^\tau)=(\pi\chi)^{-1}.
+\end{equation}
+We count the surviving directions.
+\begin{enumerate}
+\item The characters satisfying $\chi^\tau=\chi$
+are exactly those trivial on $B'$, that is, $\pi^{-1}(D)$. Among
+them the ones surviving $J_a$ are precisely $\mathcal H$.
+For the others $\chi(-a)=-1$, since $2a\in B'$.
+The augmentation deletes $\one$ from the survivors.
+\item Each two-element orbit $P=\{\chi,\chi^\tau\}$ contributes
+the single invariant vector $\chi+\chi(-a)\chi^\tau$.
+The two coefficients obtained on interchanging the representatives
+are consistent, since $\chi^\tau(-a)=\chi(a)$.
+\item There are $f(M-d)/2=b'$ such orbits, because exactly $fd$
+characters were fixed by the permutation. Their invariant vectors
+have disjoint character supports, disjoint also from the $f-1$
+fixed survivors. This yields $\dim V_F^H=b'+f-1$.
+\end{enumerate}
+
+In particular a nontrivial self-inverse character of $C$ outside
+$D$ does not give an exceptional singleton. Its whole fiber is
+stable under $\tau$ and has no fixed point, so the $f$ lifts pair
+among themselves. In that case $f$ is even.
+
+\subsection{Compression with the constant in place}
+
+Write $v_\chi=(\chi(x))_{x\in I}$ and $X_\chi=\lambda(\chi)$.
+For the two-element orbits the columns in the selected matrix are
+\begin{equation}\label{eq:mixed}
+ X_\chi v_\chi+\chi(-a)X_{\chi^\tau}v_{\chi^\tau}.
+\end{equation}
+The fixed survivors give $X_\eta v_\eta$ for
+$\eta\in\mathcal H\setminus\{\one\}$.
+All coordinates $X_\chi$ can be prescribed independently on the
+character basis. In particular the fixed survivors may all be
+assigned coefficient one when maximizing rank. The nonzero phase
+in \eqref{eq:mixed} can be absorbed separately in each block.
+
+Use Lemma~\ref{le:choose} with these two-element orbits as blocks,
+and set
+\[
+ P=\Span\{v_\eta:\eta\in\mathcal H,\ \eta\ne\one\},
+ \qquad P^+=P+Fv_{\one}.
+\]
+The desired maximum is $\min c_P$. We first minimize $c_{P^+}$.
+For $\eta\in\mathcal H$, multiplication by $\eta$ permutes the
+blocks because $\eta^\tau=\eta$. On the columns this is the
+invertible diagonal row scaling by $v_\eta$. It preserves $P^+$,
+which contains the constant. It need not preserve the span with
+the constant omitted.
+
+Let $T_0$ be the least minimizer for $P^+$. By invariance the
+union of its character labels is a union of full $\mathcal H$-orbits,
+hence $\pi^{-1}(W_0)$ for some $W_0\subseteq\dual C\setminus D$.
+The set $W_0$ is inversion-stable by \eqref{eq:sign}. Conversely
+each admissible $W$ gives a subcollection $T(W)$ of whole blocks,
+consisting of all labels in $\pi^{-1}(W)$. Its size is
+$f|W|/2$, including the self-inverse fibers just discussed.
+
+To compute the space contributed by a fiber, lift $\psi\in\dual C$
+to $\chi$. On the slice $x_j+I_j$ the lifts $\chi\eta$ have values
+\begin{equation}\label{eq:lifts}
+ \chi(x_j)\eta(x_j)\psi(z),\qquad z\in I_j,\quad\eta\in\mathcal H.
+\end{equation}
+The matrix $(\eta(x_j))_{j,\eta}$ is a full Fourier matrix of
+$A'/C$. It is invertible. The factors $\chi(x_j)$ are nonzero,
+so the span of this fiber consists of arbitrary independent
+multiples of $\psi|_{I_j}$ on the different slices.
+In particular $P^+$ supplies all slice constants. Therefore
+\[
+ c_{P^+}\big(T(W)\big)=b'-f|W|/2+\sum_j d_j(W)=R(W).
+\]
+We have exhibited a global minimizer of this form, proving
+$\min c_{P^+}=R_*$. Every minimizing $W$ gives a minimizer $T(W)$
+containing $T_0$. Taking restrictions gives $W_0\subseteq W$.
+Thus $W_0=W_{\min}$.
+
+\subsection{Testing the missing direction}
+
+In the coefficient space of slice constants, before restricting
+to the selected rows, $P$ is supplied by the hyperplane
+\begin{equation}\label{eq:zeroconst}
+             \sum_{j\in A'/C}\alpha_j=0.
+\end{equation}
+Indeed these are exactly the vectors spanned by the nontrivial
+characters of $A'/C$. The actual space $P$ is their image, so the
+description remains valid when some slices are empty.
+
+Let $Y_j$ be the span on $I_j$ of the characters in $W_{\min}$.
+The other columns of $U_P(T_0)$ supply $\bigoplus_jY_j$ by
+\eqref{eq:lifts}. If $\one_{I_j}\notin Y_j$ for all $j$, expressing
+$v_{\one}$ in $U_P(T_0)$ would force $\alpha_j=1$ for every $j$.
+Their sum is $f\ne0$. If $\one_{I_{j_0}}\in Y_{j_0}$, set
+$\alpha_j=1$ off $j_0$ and $\alpha_{j_0}=1-f$. The remaining
+multiple $f\one_{I_{j_0}}$ is supplied by $Y_{j_0}$. This includes
+$I_{j_0}=\varnothing$, where that vector is zero.
+
+Lemma~\ref{le:delete} proves the claimed correction. If the
+outside-the-span test succeeds for any minimizing $W$, it succeeds
+for $W_{\min}\subseteq W$. This proves Theorem~\ref{th:one}.
+
+\section{Prime and composite slice orders}\label{sec:orders}
+
+We work first with $H=\langle c\rangle$ and the notation
+\eqref{eq:center}. Write $k_j=|I_j|$. For $U\subseteq\dual B$
+let $r(I_j,U)$ be the rank of just those character columns on $I_j$.
+The property needed for the closed formula is
+\begin{equation}\label{eq:sharp}
+ r(I_j,U)=\min(k_j,|U|)\qquad\text{for all }U\subseteq\dual B.
+\end{equation}
+It is automatic for an empty or a full slice. In a cyclic group it
+holds on each cyclic interval,
+$z,z+g,\ldots,z+(k_j-1)g$, with $g$ a generator. Indeed the first
+$r$ rows on any $r$ distinct characters give a Vandermonde matrix
+on the distinct values $\psi(g)$, up to nonzero column factors
+$\psi(z)$. Here $r=\min(k_j,|U|)$ and the characters are chosen in $U$.
+
+\subsection{Prime Fourier minors}
+
+For completeness we prove the classical prime Fourier minor
+theorem of Chebotarev. See also Frenkel \cite{Frenkel} and
+Tao \cite{Tao}. The proof uses remainders so that reduction at a
+repeated node preserves the relevant determinant.
+
+\begin{lemma}\label{le:cheb}
+Let $\ell$ be prime and let $\zeta$ have order $\ell$ in characteristic
+zero. If $a_1,\ldots,a_s$ are distinct modulo $\ell$, and so are
+$r_1,\ldots,r_s$, then
+$\det(\zeta^{a_i r_j})_{1\le i,j\le s}\ne0$.
+\end{lemma}
+
+\begin{proof}
+The empty determinant is one. Otherwise choose representatives in
+$[0,\ell-1]$ and form the monic polynomial
+\[
+ P_Y(X)=\prod_{j=1}^s(X-Y^{r_j})\in\Z[Y][X].
+\]
+Let $B(Y)$ have in row $i$ the coefficients, in ascending degree
+from zero to $s-1$, of $X^{a_i}$ reduced modulo $P_Y(X)$.
+Monic division uses no denominators and commutes with specialization.
+At $Y=\zeta$ the required matrix is $B(\zeta)$ times the ordinary
+Vandermonde on the distinct nodes $\zeta^{r_j}$. If $\det B(\zeta)=0$,
+then the monic minimal polynomial $\Phi_\ell$ divides $\det B(Y)$
+in $\Z[Y]$. Since $\Phi_\ell(1)=\ell$, the reduction of $B(1)$ over
+$\F_\ell$ would be singular.
+
+In this reduction $P_1=(X-1)^s$. A row dependence would give
+coefficients $b_i\in\F_\ell$, not all zero, with
+\[
+ (X-1)^s\mid \sum_{i=1}^s b_i X^{a_i}.
+\]
+The operator $X\,d/dX$ lowers the multiplicity at one by at most
+one. Applying its $j$th power for $0\le j<s$ and evaluating at
+one gives $\sum_i b_i a_i^j=0$. At $j=0$ all weights are one,
+including for $a_i=0$. This Vandermonde is invertible over
+$\F_\ell$, a contradiction.
+\end{proof}
+
+When $m$ is prime, $B$ is cyclic. The lemma applies to each square
+submatrix in generator coordinates, giving \eqref{eq:sharp}.
+
+\subsection{The two endpoints}
+
+Assume \eqref{eq:sharp} on every slice. Put $k=\sum_j k_j$.
+For admissible $W$ and $w=|W|$, the uncorrected cost equals
+\[
+ g(w)=b-\tfrac h2 w+\sum_j\min(k_j,1+w).
+\]
+For $m>1$ this is concave on $[0,m-1]$, with values $b+t$ and
+$k$ at the two endpoints. Both endpoints are admissible. Thus
+$R_*=\min(b+t,k)$. We also have the independent upper bound
+$b+h-1$ from the dimension in Theorem~\ref{th:one}.
+
+If the correction vanishes, these facts give \eqref{eq:prime}.
+If it equals one, use a minimizing $W$ that passes the test.
+On each slice $\min(k_j,w+1)>\min(k_j,w)$, so $k_j\ge w+1$
+for all $j$. In particular $t=h$ and
+\[
+ \gen_H(I)=b-hw/2+h(w+1)-1\ \ge\ b+h-1.
+\]
+The dimension bound gives equality, and $k$ cannot be smaller.
+Finally if $m=1$, only $W=\varnothing$ occurs, $b=0$ and
+$k=t$. The test costs one exactly at $t=h$. This proves
+\eqref{eq:prime} also for this degenerate order.
+
+\subsection{Matching the slice sizes exactly}
+
+Use the composite parameters of Theorem~\ref{th:two}. Since $m$
+is odd, doubling is surjective on $C_m$. Hence $B=\{0\}\times C_m$.
+The tuning \eqref{eq:tune} gives
+\begin{equation}\label{eq:balance}
+ 0<a<h/2,\qquad am+(h-a)d=h(m+1)/2=b+h.
+\end{equation}
+Indeed $m+1-2d>0$ and $m+1-2d<m-d$. All $h$ slices are
+occupied. For the interval choice \eqref{eq:prime} gives
+$b+h-1$.
+
+For the coset choice let $T$ be the subgroup of $B$ of order $d$.
+For each $W$ put
+\[
+ z=1+|W|,\qquad
+ v=\#\{\psi|_T:\psi\in W\cup\{\one\}\}.
+\]
+On each full slice the rank is $z$. On every small slice the
+rank is $v$, because translation changes a character only by a
+nonzero scalar and distinct characters of $T$ are independent.
+Each restriction has $e$ lifts, so $z\le ev$. Now
+\begin{align}
+ R(W)&=b+\tfrac h2+(a-\tfrac h2)z+(h-a)v \notag\\
+     &\ge b+\tfrac h2+\left[(a-\tfrac h2)e+h-a\right]v
+       =b+\tfrac h2+\frac{h}{2d}v. \label{eq:strict}
+\end{align}
+The inequality uses the strictly negative coefficient of $z$.
+For the last equality, substitution of \eqref{eq:tune} gives
+$(h-2a)(e-1)d=h(d-1)$.
+
+Equality at the minimum requires $v=1$ and $z=e$. These occur
+exactly for $W=T^\perp\setminus\{\one\}$, which is admissible.
+As $e>1$, a nontrivial character in this set already supplies the
+constant on each small coset, up to scaling. At least one small
+coset occurs. The correction is zero. This proves the second value
+in \eqref{eq:gap}, including its integrality, since
+\[
+ \frac{h(d-1)}{2d}=(h-2a)\frac{e-1}{2}.
+\]
+
+The rank difference is this integer minus one. It may vanish for
+the smallest admissible choices. For every positive integer $g$ we
+can take $h=2(m-d)g$, giving $a=(m+1-2d)g$ and a difference of
+$(d-1)(e-1)g-1$. Thus the gaps are unbounded at each fixed odd
+composite $m$. At $m=9$, $d=e=3$ and $h=6$, we have $a=2$,
+$b=24$ and the ranks $29$ and $28$ claimed in the introduction.
+The calculation allows a separate translate on every small slice.
+
+\subsection{Arithmetic realization of the examples}\label{sec:fields}
+
+We finish Theorem~\ref{th:two} by realizing the two factors at
+once. This construction uses only classical theorems.
+Fix $h\ge1$ and odd $m\ge1$. Choose rational primes
+\[
+ \ell\equiv -1\pmod{4m},\qquad r\equiv1\pmod{4h},\qquad r>\ell
+\]
+by Dirichlet's theorem on progressions. In $K_0=\Q(i)$ the first
+is inert and the second splits. The Gaussian integers are principal.
+For the modulus $(\ell r)$, the ray class sequence therefore takes
+the form
+\begin{equation}\label{eq:ray}
+ \mu_4\longrightarrow
+ \F_{\ell^2}^\times\times\F_r^\times\times\F_r^\times
+ \longrightarrow\Gal(N/K_0)\longrightarrow 1
+\end{equation}
+with $N$ the ray class field \cite{CFT}. Conjugation preserves
+the modulus, so it preserves $N$ by uniqueness of the class field.
+It acts on the displayed quotient by its action on residues,
+by functoriality of the Artin map. Equivalently, conjugating a
+Frobenius at a prime gives the Frobenius at the conjugate prime.
+The restriction of complex conjugation to $N$ has order two and
+is outside $\Gal(N/K_0)$, so it splits the extension over $\Q$.
+
+Choose a generator in the inert residue field and the same
+generator of $\F_r^\times$ at the two split components. The action
+on exponents in $C_{\ell^2-1}\times C_{r-1}\times C_{r-1}$ is
+\[
+ (x,y,z)\longrightarrow(\ell x,z,y).
+\]
+Define the homomorphism
+\[
+ \phi(x,y,z)=(y+z\bmod h,\ x\bmod m).
+\]
+It is well defined and onto because $h\mid r-1$ and $m\mid\ell^2-1$,
+and the two entries use disjoint coordinates. A Gaussian unit
+has order dividing four in the first coordinate and norm one
+in the split coordinates. Its first coordinate is killed modulo
+$m$ by oddness, and $y+z=0$ in $C_{r-1}$. Hence $\phi$ factors
+through \eqref{eq:ray}. The induced conjugation fixes the $C_h$
+coordinate and negates the $C_m$ coordinate.
+
+The kernel in $\Gal(N/K_0)$ is normal in $\Gal(N/\Q)$.
+Its fixed field $E$ has the required labelled Galois group
+\[
+ (C_h\times C_m)\rtimes\langle c\rangle
+ \simeq C_h\times (C_m\rtimes_{-1}\langle c\rangle).
+\]
+The two factor fields are disjoint over $\Q$ because
+the kernels of the projections generate the whole group,
+and both fields are Galois. The cyclic field of degree $h$ is
+totally real since every conjugate of $c$ lies in the kernel of
+the projection to $C_h$. This also explains why no disjointness
+assumption is needed in using a single modulus.
+
+Take any prime $p$ completely split in $E$. Such primes are
+unbounded by the classical density theorem for split primes.
+They split completely in $E^{\langle c\rangle}$ as well. Distinct
+embeddings of that field induce distinct places, since all
+completions at $p$ have degree one. Thus both row selections in
+\eqref{eq:gap} arise from sets of places at this very prime. Only
+the identification of the two generic ranks with actual unit
+logarithm ranks invokes U.
+
+\section{The worst rank at a given row count}\label{sec:worst}
+
+Return to arbitrary reflection subfields. We prove
+Theorem~\ref{th:three} without any minor hypothesis on the slices.
+
+\begin{lemma}[Fourier rectangles]\label{le:rectangle}
+For a finite abelian group $C$ of order $M$, a set $S\subseteq C$
+and $U\subseteq\dual C$, the character rank satisfies
+\[
+                  M\,r(S,U)\ \ge\ |S|\,|U|.
+\]
+\end{lemma}
+\begin{proof}
+Over $\C$, divide the full Fourier matrix by $\sqrt M$.
+It is unitary by character orthogonality. Restricting rows and
+columns gives a contraction whose squared Hilbert--Schmidt norm
+is $|S||U|/M$. Explicitly, if $u_\chi$ are the restricted normalized
+columns and $e_1,\ldots,e_r$ is an orthonormal basis of their span,
+then
+\[
+ \frac{|S||U|}{M}
+ =\sum_{i=1}^r\sum_{\chi\in U}
+          |\langle u_\chi,e_i\rangle|^2\le r .
+\]
+For each $i$, extend $e_i$ by zero off $S$ and apply Bessel's
+inequality to the full characters. This includes zero-dimensional
+column spaces.
+
+There is also a proof internal to the ground field. Choose
+$|S|$ characters whose restrictions to $S$ form a basis, possible
+since restrictions of all characters span. Multiply this set by
+each $\eta\in\dual C$. Each translate is still a basis by invertible
+row scaling. Its intersection with $U$ has size at most $r(S,U)$.
+Summing over $\eta$, every member of $U$ occurs exactly $|S|$
+times, giving the inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:three}]
+Set $k=|I|$, $x=k/M$, $W=W_{\min}$, $w=|W|$ and
+$R=\gen_H(I)$. We have $0\le w\le M-d$. There are two different
+affine estimates, depending on the constant test.
+
+If there is no correction, apply Lemma~\ref{le:rectangle} with
+$U=W\cup\{\one\}$ on each slice. Summing gives
+\begin{equation}\label{eq:noloss}
+ R\ \ge\ b'+x+(x-f/2)w .
+\end{equation}
+At $x\ge f/2$ this is at least $b'+x$. For $x<f/2$ the right
+side is smallest at $w=M-d$, where it equals
+$k-(d-1)x$. Taking ceilings gives respectively $b'+\lceil k/M\rceil$
+and $k-\lfloor(d-1)k/M\rfloor$.
+
+If the correction is one, the constant contributes a new
+dimension on every slice. Apply the same lemma just to $W$ and
+use $d_j(W)=1+r(I_j,W)$. The result is
+\begin{equation}\label{eq:loss}
+ R\ \ge\ b'+f-1+(x-f/2)w .
+\end{equation}
+For $x\ge f/2$ we obtain $b'+f-1$. For $x<f/2$ the endpoint
+$w=M-d$ gives $k-dx+f-1$. If $f\ge2$, then
+$f-1\ge f/2>x$, and this is at least $k-(d-1)x$.
+If $f=1$, then $x<1/2$ and $d\le2$, so $k-dx>k-1$.
+Integrality gives $R\ge k$. Thus in every case the minimum in
+\eqref{eq:worst} is a lower bound.
+
+For the matching upper bound, fill $\lfloor k/M\rfloor$ whole
+slices, followed by any remaining rows in one further slice
+when $M\nmid k$. There are $\lceil k/M\rceil$ occupied slices.
+The empty $W$ gives the upper bound $b'+\lceil k/M\rceil$,
+and the domain dimension gives $b'+f-1$. Finally take
+$W=\dual C\setminus D$. There is no unused pair, and on each
+full slice the available characters including the constant
+have rank $M-d+1$. On any remaining slice the rank is at most
+its size. Thus
+\[
+ R\le k-(d-1)\lfloor k/M\rfloor
+     =k-\lfloor(d-1)k/M\rfloor ,
+\]
+where the last step uses $d=1$ or $2$. These three upper bounds
+hold for the same selection. When $k=0$ there are no rows and
+no correction. When $k=fM$ the dimension bound is attained.
+No further slice is used in either case.
+\end{proof}
+
+\section{All subfields in the dihedral case}\label{sec:dihedral}
+
+Let $A=C_n$ and $\tau=-1$. Every subgroup of $A$ is stable under
+negation. We treat the two possibilities for $H$ separately.
+The case of a reflection follows from the minimum law. With only
+rotations in $H$ there are twice as many row labels, and we use
+a different minor.
+
+\subsection{Subgroups containing a reflection}
+
+Here $A'=A/(H\cap A)$ is cyclic and $B'=2A'$. Thus
+\[
+ fd=[A':B']\le2,\qquad (f,d)\in\{(1,1),(2,1),(1,2)\}.
+\]
+Put $u=b'+f-1=\dim V_F^H$. For $k>0$ the second entry in
+\eqref{eq:worst} is at least $u$ because $f\le2$.
+If $d=1$ the first entry is $k$. If $d=2$, then $f=1$ and
+$k\le M$. The first entry is $k$ for $k<M$, and at $k=M$
+it is $M-1\ge (M-2)/2=u$. The minimum therefore equals
+$\min(k,u)$ for every $k$, including zero. As this is also the
+universal upper bound, every set has that rank.
+
+\subsection{Subgroups consisting of rotations}
+
+Let $H\le A$ and put $A/H=C_N$ after choosing a generator.
+Invariance is constancy on the cosets, and the entire quotient
+augmentation of dimension $N-1$ remains. Every functional on the
+quotient lifts as in Section~\ref{sec:reduce}. Both types of rows
+are indexed by $C_N$, since $G/H$ retains the two cosets of the
+rotation group. This includes the case $H=1$.
+
+Let $\zeta$ be a primitive $N$th root of unity. On the nonconstant
+characters $\chi_j(x)=\zeta^{jx}$ put $X_j=\lambda(\chi_j)$.
+From \eqref{eq:action} the entries in column $j$, $1\le j<N$, are
+\begin{equation}\label{eq:bands}
+ \begin{array}{ll}
+ r_x:   & X_j\zeta^{jx},\\
+ r_yc: & X_{-j}\zeta^{-jy}.
+ \end{array}
+\end{equation}
+The subscripts of $X$ are taken modulo $N$. When $N=1$ the rank
+is zero. Otherwise it suffices to treat $k\le N-1$ rows, since a
+larger set contains $N-1$ rows. The empty selection needs no minor.
+
+Order these $k$ rows by type, smaller type first, with sizes
+$s\le k-s$. Up to replacing $\zeta$ by $\zeta^{-1}$ and relabelling
+all $X_j$ as $X_{-j}$, the first type has the rotation rule in
+\eqref{eq:bands}. Use columns $1,\ldots,k$.
+Over the rational function field divide column $j$ by $X_{-j}$.
+Its variable on the first type is then $Y_j=X_j/X_{-j}$.
+The relations $Y_{-j}=Y_j^{-1}$ and, for even $N$, $Y_{N/2}=1$
+must be respected.
+
+Expand along the first $s$ rows. A set $V$ of $s$ columns
+contributes a coefficient times the Laurent monomial
+$\prod_{j\in V}Y_j$. In the original variables its exponent at $X_i$
+is $\mathbf{1}_{i\in V}-\mathbf{1}_{-i\in V}$. Consider
+$U=\{1,\ldots,s\}$. Since $2s\le N-1$, we have $U\cap(-U)=\varnothing$.
+Every exponent at $i\in U$ is one. Equality of exponent vectors
+therefore forces $U\subseteq V$, hence $U=V$. This term cannot
+cancel. Its coefficient, up to sign, is the product of the two
+minors on consecutive bands
+\[
+              1,\ldots,s\qquad\text{and}\qquad s+1,\ldots,k.
+\]
+Both are ordinary Vandermonde determinants times nonzero row
+factors. The nodes are distinct within each type because the
+labels within that type are distinct. The empty band has
+determinant one.
+
+Equivalently, before any division, specialize $X_{-j}=0$ for
+$j\in U$ and set all other variables to one. The lower left
+block is zero and both diagonal blocks are precisely the two
+invertible bands. The argument proves full row rank without
+assuming that any of the quotients $Y_j$ vary independently.
+This proves \eqref{eq:dihedral} for the remaining subgroups.
+
+\subsection{A gap in the archimedean comparison}
+
+Assume $7\mid n$ and $n$ is odd. Put $D_7=\{0,1,3\}\subset C_7$
+and use $S$ from Theorem~\ref{th:four}. We have $6n/7$ selected
+rows. Since $n\ge7$, this is at most $n-1$, so it is the generic
+rank.
+
+Under an identification with the complex embeddings, conjugation
+pairs labels by \emph{left} multiplication by a conjugate of $c$.
+The conjugates here are $r_u c$ for all $u\in C_n$, because
+conjugation by $r_z$ gives $r_{2z}c$. Under this pairing the
+rotation representative of a row $r_y c$ is $r_{u-y}$.
+Thus the number of pairs hit by the selection is
+\[
+                        |S\cup(u+S)|.
+\]
+The six ordered differences of distinct elements of $D_7$ are
+$\pm1,\pm2,\pm3$ modulo seven, each occurring once. Unless
+$u=0\bmod 7$, the two sets overlap in exactly $n/7$ labels.
+For $u=0\bmod 7$ they coincide. Consequently the largest count
+is $5n/7$.
+
+For the whole field the archimedean logarithm columns span the
+hyperplane of sum zero on the $n$ pairs. Projecting this hyperplane
+to a proper subset of pairs is onto, and duplicate rows contribute
+no rank. Since $5n/7<n$, the best archimedean rank is exactly
+$5n/7$. The gap is $n/7$, including at $n=7$. This completes
+Theorem~\ref{th:four}.
+
+\section{Formal statements and inputs}\label{sec:formal}
+
+The companion development uses Lean 4.24.0 and Mathlib v4.24.0.
+The names below are relative to \code{UnitRank}. The definition
+\code{Maximum} includes both a bound at every functional and a
+specialization attaining it. This is the convention of
+\eqref{eq:generic}. The dual group operation in the library
+is addition, so negative indices denote inverse characters and
+the zero index supplies the constant column.
+
+\medskip
+\noindent
+\begin{tabular}{@{}p{.225\linewidth}@{\hspace{.035\linewidth}}p{.73\linewidth}@{}}
+\hline
+\textbf{Result} & \textbf{Principal declarations} \tabularnewline
+\hline
+\rule{0pt}{2.6ex}Theorem~\ref{th:one} &
+\raggedright \code{Article.one}, \code{Spectrum.reduction},
+\code{First.delete}, \code{Motion.on_center}, \code{Fixer.mirror_dim} \tabularnewline[4pt]
+Theorem~\ref{th:two} &
+\raggedright \code{Article.two}, \code{prime_minor}, \code{composite},
+\code{nine_six}, \code{Article.two_gap} \tabularnewline[4pt]
+Examples &
+\raggedright \code{realize}, \code{split_selection}, \code{Frame.at_split},
+\code{Frame.composite_places} \tabularnewline[4pt]
+Theorem~\ref{th:three} &
+\raggedright \code{Article.three}, \code{rectangle},
+\code{hilbert_schmidt}, \code{Spectrum.worst_rank} \tabularnewline[4pt]
+Theorem~\ref{th:four} &
+\raggedright \code{Article.four}, \code{laplace}, \code{rotation_max},
+\code{reflected_dihedral}, \code{seven_gap} \tabularnewline[4pt]
+Comparison &
+\raggedright \code{Lattice.dimension}, \code{Lattice.anchored_logs},
+\code{rank_peak}, \code{Lattice.comparison}, \code{Article.actual} \tabularnewline[4pt]
+Whole places &
+\raggedright \code{split_rank}, \code{LocalData.place_dimensions} \tabularnewline[4pt]
+Under U &
+\raggedright \code{Frame.reflect}, \code{Frame.sharp}, \code{Frame.minimum},
+\code{Frame.dihedral}, \code{Frame.paired} \tabularnewline[4pt]
+\hline
+\end{tabular}
+
+\medskip
+\noindent
+The finite results take no arithmetic inputs. The proof of
+\code{Article.three} uses the translation proof of
+Lemma~\ref{le:rectangle}. The orthogonal projection proof is
+checked separately. The proof of \code{laplace} establishes both
+the signed-exponent uniqueness and the block specialization of
+\eqref{eq:bands}.
+
+The arithmetic layer takes classical mathematical data as arguments.
+A \code{Frame} specifies the labelled Galois action and complex embedding.
+The fields, units and embeddings used in the comparison are actual
+Mathlib objects. The argument \code{Fundamental} expresses the defining
+property of the chosen unit basis. The integral coordinates and lifts
+in \code{Lattice} are supplied by the rational Dirichlet argument of
+Proposition~\ref{pr:comparison}. Local injectivity enters as
+\code{LocallyFaithful}. For whole places \code{LocalData} gives the
+product algebra with projections, logarithm compatibility, the
+rationalized closure image and the exact sequence of
+Proposition~\ref{pr:places}. Its change-of-basis matrix is proved
+invertible in Lean.
+
+For the examples, \code{Progressions}, \code{GaussianReciprocity}
+and \code{SplitPrimes} supply the classical prime and ray data in
+Section~\ref{sec:fields}. The ray input is before the two cyclic
+quotients. It contains no target order $h$ or $m$.
+The only conjectural argument is \code{Arithmetic.U},
+exactly \eqref{eq:U}. No input specifies the rank of a selected matrix.
+
+\paragraph{Authorship and verification.}
+This AI-collaborative preprint has not been peer reviewed.
+The kernel checks the formal implications. In particular it does
+not certify the conjectural premise, nor does it construct the
+classical arithmetic data supplied as arguments.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{DK}
+S.~Dasgupta and M.~Kakde,
+\emph{Ranks of matrices of logarithms of algebraic numbers II:
+The matrix coefficient conjecture}, \arx{2408.08178v1}.
+
+\bibitem{Frenkel}
+P.~E. Frenkel,
+\emph{Simple proof of Chebotarev's theorem on roots of unity},
+\arx{math/0312398}.
+
+\bibitem{Ganz}
+D.~Ganz, \emph{Computing bounds for $p$-adic closures of rational points},
+\href{https://hexagonmath.org/abs/2612.01545v1}{Hexagon 2612.01545v1},
+12 December 2026.
+
+\bibitem{Gras}
+G.~Gras, \emph{Practice of incomplete $p$-ramification over a number
+field. Appendix: History of abelian $p$-ramification},
+\arx{1904.10707v3}.
+
+\bibitem{MO}
+R.~D. Malikiosis and V.~Oussa, \emph{Full spark frames in the orbit
+of a representation}, revised 15 May 2020, \arx{1909.06223v2}.
+
+\bibitem{ANT}
+J.~S. Milne, \href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}
+{\emph{Algebraic Number Theory}}, course notes, version 3.08.
+
+\bibitem{CFT}
+J.~S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}
+{\emph{Class Field Theory}}, course notes, version 4.03.
+
+\bibitem{Nelson}
+D.~Nelson, \emph{A variation on Leopoldt's conjecture:
+Some local units instead of all local units}, \arx{1308.4637v1}.
+
+\bibitem{U}
+OpenAI, \emph{The conjectures of Leopoldt and Gross--Kuz'min},
+family 382, 11 December 2026. Pinned source in \code{openai/math},
+commit \code{25d68c071b4859f800ddbe07a3d51f37830104d2},
+Git blob \code{aff3fd1bd22cec020fe20724e7f83ce46ab4d414}.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L199-L211}{Theorem~1.1, lines 199--211}
+is the source of hypothesis U. The
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L6291-L6392}{selected-place corollary}
+and the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L7196-L7227}{proper-minor theorem}
+are cited for comparison.
+
+\bibitem{OS}
+V.~Oussa and B.~Sheehan, \emph{Dihedral group frames with the Haar
+property}, \arx{1705.00085v1}.
+
+\bibitem{Rado}
+R.~Rado, \href{https://doi.org/10.1093/qmath/os-13.1.83}
+{\emph{A theorem on independence relations}},
+Quart. J. Math. Oxford Ser. \textbf{13} (1942), 83--89.
+
+\bibitem{Tao}
+T.~Tao, \emph{An uncertainty principle for cyclic groups of prime order},
+\arx{math/0308286}.
+\end{thebibliography}
+
+\end{document}

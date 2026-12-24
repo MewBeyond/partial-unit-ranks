@@ -1,0 +1,15 @@
+*.olean
+*.ilean
+*.c
+*.o
+*.log
+!lean/verify.log
+.lake/
+build/
+__pycache__/
+*.aux
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
